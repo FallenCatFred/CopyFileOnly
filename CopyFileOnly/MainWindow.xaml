@@ -1,0 +1,28 @@
+﻿<Window x:Class="CopyFileOnly.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CopyFileOnly"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="請拖曳多個目標資料夾到下方區域：" FontSize="16" Margin="5"/>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="2" Background="#FFF" 
+                AllowDrop="True" Drop="FolderList_Drop" DragOver="FolderList_DragOver" Margin="0,10,0,10">
+            <ListBox x:Name="FolderListBox" Height="250" />
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="選擇來源資料夾" Click="BtnSelectSource_Click" Margin="5" Padding="10,5"/>
+            <Button Content="開始同步" Click="BtnSync_Click" Margin="5" Padding="10,5" Background="LightGreen"/>
+        </StackPanel>
+    </Grid>
+</Window>
